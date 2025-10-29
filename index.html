@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Bucket List Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+      <div class="header">
+        <h1>✈️ Travel Bucket List</h1>
+        <p class="subtitle">Plan your dream destinations around the world</p>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-number" id="totalCount">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="toVisitCount">0</span>
+          <span class="stat-label">To Visit</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="visitedCount">0</span>
+          <span class="stat-label">Visited</span>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="placeInput">📍 Destination</label>
+            <input
+              type="text"
+              id="placeInput"
+              placeholder="e.g., Paris, France"
+            />
+          </div>
+          <div class="input-wrapper">
+            <label for="priorityInput">⭐ Priority</label>
+            <select id="priorityInput">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addPlace()">
+          <span>➕</span> Add Destination
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="🔍 Search destinations..."
+          oninput="render()"
+        />
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('all')">
+          All
+        </button>
+        <button class="filter-tab" onclick="setFilter('high')">
+          High Priority
+        </button>
+        <button class="filter-tab" onclick="setFilter('medium')">
+          Medium Priority
+        </button>
+        <button class="filter-tab" onclick="setFilter('low')">
+          Low Priority
+        </button>
+      </div>
+
+      <div class="lists-container">
+        <div class="list-section">
+          <div class="list-header">
+            <h2>🌟 To Visit</h2>
+            <span class="list-count" id="toVisitBadge">0</span>
+          </div>
+          <div class="destination-list" id="toVisitList"></div>
+        </div>
+
+        <div class="list-section">
+          <div class="list-header">
+            <h2>✅ Visited</h2>
+            <span class="list-count" id="visitedBadge">0</span>
+          </div>
+          <div class="destination-list" id="visitedList"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
